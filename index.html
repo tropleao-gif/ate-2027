@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="Seu painel pessoal de hábitos, metas e evolução.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Projeto Evolução 2027</title>
+<style>
+:root{--bg:#0b100d;--panel:#121b16;--panel2:#18241d;--line:#26382d;--green:#35d07f;--green2:#1e9e5c;--muted:#9aada1;--white:#eff8f1;--red:#ff827d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14251a 0,#0b100d 55%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 12px;max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#38e28a,#147343);display:grid;place-items:center;color:#07130c;font-weight:900;font-size:20px}
+h1{font-size:18px;margin:0} .sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:1050px;margin:auto;padding:12px 18px 90px}
+.hero{background:linear-gradient(120deg,#183a27,#102017);border:1px solid #2b5c3d;border-radius:22px;padding:20px;margin:8px 0 16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#35d07f12;right:-45px;top:-65px}
+.eyebrow{color:#8ceab5;text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:800}
+.hero h2{font-size:26px;line-height:1.1;margin:8px 0}.hero p{color:#c3d7ca;margin:0;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#0b1710a8;border:1px solid #31523c;border-radius:13px;padding:11px}.stat b{display:block;font-size:22px}.stat small{color:#b5c9bb}
+h3{font-size:15px;margin:0 0 12px}.muted{color:var(--muted)}.progress{height:9px;border-radius:30px;background:#26352c;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#1e9e5c,#48e58f);border-radius:30px}
+button,.btn{background:var(--green);color:#07130c;border:0;border-radius:11px;padding:11px 14px;font-weight:800;cursor:pointer;font-size:13px}
+button.secondary{background:#213329;color:var(--white);border:1px solid #36513f}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+button:active{transform:scale(.98)}input,textarea,select{width:100%;background:#0c140f;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}textarea{min-height:85px;resize:vertical}
+.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.stack{display:grid;gap:10px}
+.habit{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #233229}.habit:last-child{border:0}.habit input{width:19px;height:19px;accent-color:var(--green)}.habit label{flex:1}.habit.done label{text-decoration:line-through;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 13px;position:sticky;top:0;background:#0b100df2;z-index:5}.tab{white-space:nowrap;background:#142019;color:#c6d6cb;border:1px solid var(--line);padding:10px 13px}.tab.active{background:var(--green);color:#07130c;border-color:var(--green)}
+section.page{display:none}section.page.active{display:block}
+.big{font-size:32px;font-weight:850;letter-spacing:-1px}.badge{display:inline-block;border:1px solid #376347;color:#9ce9b8;background:#173323;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700}
+canvas{width:100%;height:150px;display:block}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--muted);font-size:12px}.day.done{background:#164a2c;border-color:#26864c;color:#caffdc}.day.today{outline:2px solid var(--green)}
+.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+footer{text-align:center;color:#71877a;font-size:11px;padding:22px}
+@media(max-width:700px){.span8,.span4,.span6{grid-column:span 12}.hero h2{font-size:23px}.statrow{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">E</div><div><h1>Projeto Evolução 2027</h1><div class="sub">Pequenos passos. Progresso real.</div></div></div><span class="badge" id="levelBadge">NÍVEL 1</span></header>
+<main>
+<div class="hero"><div class="eyebrow">Seu desafio pessoal</div><h2>Construa sua melhor rotina.</h2><p>Acompanhe seus hábitos, cuide do corpo e da mente e registre cada conquista.</p><div class="statrow"><div class="stat"><b id="daysCount">0</b><small>dias ativos</small></div><div class="stat"><b id="streak">0</b><small>dias seguidos</small></div><div class="stat"><b id="points">0</b><small>pontos</small></div></div></div>
+<nav class="tabs">
+<button class="tab active" data-tab="home">Visão geral</button><button class="tab" data-tab="habits">Hábitos</button><button class="tab" data-tab="calendar">Calendário</button><button class="tab" data-tab="goals">Metas</button><button class="tab" data-tab="journal">Diário</button><button class="tab" data-tab="settings">Lembretes</button>
+</nav>
+<section class="page active" id="home"><div class="grid">
+<div class="card span8"><div class="row between"><h3>Progresso de hoje</h3><span class="badge" id="todayLabel"></span></div><div class="row between"><span class="muted">Hábitos concluídos</span><b id="todayFraction">0/6</b></div><div class="progress" style="margin:10px 0 16px"><i id="todayBar" style="width:0%"></i></div><div id="homeHabits"></div><button onclick="showTab('habits')" class="secondary" style="margin-top:12px">Ver todos os hábitos</button></div>
+<div class="card span4"><h3>Seu nível</h3><div class="big" id="levelName">Iniciante</div><p class="muted" id="levelHint">Cada hábito concluído soma pontos.</p><div class="progress"><i id="xpBar" style="width:0%"></i></div><p class="muted" id="xpText">0 / 100 XP</p><div id="achievements"></div></div>
+<div class="card span6"><h3>Consistência nos últimos 7 dias</h3><canvas id="chart" width="600" height="180"></canvas></div>
+<div class="card span6"><h3>Foco desta jornada</h3><div class="stack muted"><div>● Movimento e força gradual</div><div>● Postura e mobilidade sem dor</div><div>● Comunicação e leitura</div><div>● Autocuidado e organização</div></div></div>
+</div></section>
+<section class="page" id="habits"><div class="card"><div class="row between"><h3>Checklist diário</h3><span class="badge" id="habitDate"></span></div><p class="muted">Marque o que fez. Não precisa ser perfeito: retome no próximo dia.</p><div id="habitList"></div><div class="row" style="margin-top:12px"><button class="secondary" onclick="resetToday()">Desmarcar hoje</button><button class="ghost" onclick="exportData()">Exportar meus dados</button></div></div></section>
+<section class="page" id="calendar"><div class="card"><div class="row between"><button class="secondary" onclick="changeMonth(-1)">‹</button><h3 id="monthTitle"></h3><button class="secondary" onclick="changeMonth(1)">›</button></div><div class="daygrid" id="calendarGrid"></div><p class="muted">Dias em verde indicam que você concluiu pelo menos um hábito.</p></div></section>
+<section class="page" id="goals"><div class="grid"><div class="card span6"><h3>Metas da jornada</h3><div id="goalList"></div></div><div class="card span6"><h3>Adicionar uma meta</h3><div class="stack"><input id="goalInput" placeholder="Ex.: Ler meu primeiro livro"><button onclick="addGoal()">Adicionar meta</button></div><p class="muted">Prefira metas pequenas, específicas e possíveis de acompanhar.</p></div></div></section>
+<section class="page" id="journal"><div class="card"><h3>Diário pessoal de evolução</h3><p class="muted">Registre uma vitória, um aprendizado e um próximo passo.</p><div class="stack"><label>Como foi meu dia?<textarea id="journalText" placeholder="Hoje eu consegui..."></textarea></label><label>O que aprendi?</label><textarea id="journalLearn" placeholder="Uma coisa que percebi ou aprendi..."></textarea><label>Meu próximo passo</label><input id="journalNext" placeholder="Amanhã vou..."><button onclick="saveJournal()">Salvar registro</button></div><div id="journalEntries" style="margin-top:18px"></div></div></section>
+<section class="page" id="settings"><div class="grid"><div class="card span6"><h3>Lembrete diário</h3><p class="muted">Escolha um horário para seu lembrete. A notificação funciona enquanto o app estiver aberto; o navegador pode limitar avisos em segundo plano.</p><div class="stack"><label>Horário<input type="time" id="reminderTime" value="06:00"></label><button onclick="saveReminder()">Salvar horário</button><button class="secondary" onclick="enableNotifications()">Ativar notificações neste dispositivo</button><div class="muted" id="reminderStatus">Lembrete não configurado.</div></div></div><div class="card span6"><h3>Seus dados</h3><p class="muted">Os registros ficam salvos neste dispositivo/navegador. Exporte um backup para não perder seus dados se limpar o navegador.</p><div class="stack"><button class="secondary" onclick="exportData()">Baixar backup</button><button class="ghost" onclick="clearAll()">Apagar todos os dados</button></div></div></div></section>
+<footer>Projeto Evolução 2027 · Seu progresso é construído um dia de cada vez.</footer>
+</main>
+<script>
+const KEY='projeto-evolucao-2027-v1';
+const habits=['Movimentar o corpo','Rotina de postura e mobilidade sem dor','Cuidados pessoais e aparência','Praticar comunicação por 10 minutos','Ler pelo menos 5 páginas','Cumprir uma tarefa prioritária'];
+const defaultGoals=['Caminhar regularmente e aumentar o tempo aos poucos','Praticar comunicação diariamente','Criar o hábito de leitura','Manter uma rotina de autocuidado','Organizar minhas tarefas do dia seguinte'];
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');data.days=data.days||{};data.goals=data.goals||defaultGoals.map(x=>({text:x,done:false}));data.journal=data.journal||[];data.reminder=data.reminder||'06:00';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const dayData=d=>data.days[d]||(data.days[d]=[]);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showTab(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='calendar')renderCalendar()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function toggleHabit(h){let a=dayData(today());data.days[today()]=a.includes(h)?a.filter(x=>x!==h):[...a,h];save()}
+function resetToday(){data.days[today()]=[];save()}
+function renderHabits(target){let a=dayData(today());document.getElementById(target).innerHTML=habits.map(h=>`<div class="habit ${a.includes(h)?'done':''}"><input type="checkbox" ${a.includes(h)?'checked':''} onchange="toggleHabit(${JSON.stringify(h)})"><label>${h}</label></div>`).join('')}
+function renderGoals(){document.getElementById('goalList').innerHTML=data.goals.map((g,i)=>`<div class="habit ${g.done?'done':''}"><input type="checkbox" ${g.done?'checked':''} onchange="data.goals[${i}].done=!data.goals[${i}].done;save()"><label>${escapeHtml(g.text)}</label><button class="ghost" onclick="data.goals.splice(${i},1);save()">×</button></div>`).join('')}
+function addGoal(){let v=document.getElementById('goalInput').value.trim();if(!v)return;data.goals.push({text:v,done:false});document.getElementById('goalInput').value='';save()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveJournal(){let t=document.getElementById('journalText').value.trim();if(!t)return;data.journal.unshift({date:today(),text:t,learn:document.getElementById('journalLearn').value,next:document.getElementById('journalNext').value});document.getElementById('journalText').value='';document.getElementById('journalLearn').value='';document.getElementById('journalNext').value='';save()}
+function renderJournal(){document.getElementById('journalEntries').innerHTML=data.journal.map(e=>`<div class="listitem"><b>${e.date.split('-').reverse().join('/')}</b><p>${escapeHtml(e.text)}</p>${e.learn?'<p class="muted">Aprendizado: '+escapeHtml(e.learn)+'</p>':''}${e.next?'<p class="muted">Próximo passo: '+escapeHtml(e.next)+'</p>':''}</div>`).join('')||'<p class="muted">Seus registros aparecerão aqui.</p>'}
+let viewDate=new Date();
+function changeMonth(n){viewDate.setMonth(viewDate.getMonth()+n);renderCalendar()}
+function renderCalendar(){let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();document.getElementById('monthTitle').textContent=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(viewDate);let out=['D','S','T','Q','Q','S','S'].map(x=>`<div class="day">${x}</div>`).join('');for(let i=0;i<first;i++)out+='<div></div>';for(let d=1;d<=days;d++){let k=new Date(y,m,d).toLocaleDateString('en-CA'),done=(data.days[k]||[]).length>0;out+=`<div class="day ${done?'done':''} ${k===today()?'today':''}">${d}</div>`}document.getElementById('calendarGrid').innerHTML=out}
+function renderChart(){let c=document.getElementById('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let vals=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toLocaleDateString('en-CA');vals.push((data.days[k]||[]).length)}let max=6;ctx.strokeStyle='#294333';ctx.lineWidth=1;for(let j=0;j<4;j++){let y=20+j*43;ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(580,y);ctx.stroke()}vals.forEach((v,i)=>{let x=48+i*78,h=v/max*120;ctx.fillStyle='#35d07f';ctx.fillRect(x,145-h,34,h);ctx.fillStyle='#a9bbae';ctx.font='12px system-ui';ctx.fillText(['-6','-5','-4','-3','-2','-1','Hoje'][i],x-2,168);ctx.fillText(v,x+11,138-h)})}
+function render(){let a=dayData(today()),count=a.length;document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});document.getElementById('habitDate').textContent=today().split('-').reverse().join('/');document.getElementById('todayFraction').textContent=count+'/'+habits.length;document.getElementById('todayBar').style.width=count/habits.length*100+'%';renderHabits('homeHabits');renderHabits('habitList');renderGoals();renderJournal();renderCalendar();renderChart();
+let active=Object.values(data.days).filter(a=>a.length).length,points=Object.values(data.days).reduce((s,a)=>s+a.length*10,0),level=Math.floor(points/100)+1,xp=points%100;document.getElementById('daysCount').textContent=active;document.getElementById('points').textContent=points;document.getElementById('levelBadge').textContent='NÍVEL '+level;document.getElementById('levelName').textContent=['Iniciante','Constante','Disciplinado','Evoluindo','Referência'][Math.min(level-1,4)];document.getElementById('xpBar').style.width=xp+'%';document.getElementById('xpText').textContent=xp+' / 100 XP';document.getElementById('achievements').innerHTML=(active>=1?'<p class="badge">🌱 Primeiro passo</p>':'')+(active>=7?'<p class="badge">🔥 7 dias ativos</p>':'')+(points>=300?'<p class="badge">🏆 300 pontos</p>':'');let streak=0,dt=new Date();while(data.days[dt.toLocaleDateString('en-CA')]?.length){streak++;dt.setDate(dt.getDate()-1)}document.getElementById('streak').textContent=streak}
+function saveReminder(){data.reminder=document.getElementById('reminderTime').value;save();document.getElementById('reminderStatus').textContent='Horário salvo: '+data.reminder+'. Mantenha o app aberto para receber o aviso.'}
+async function enableNotifications(){if(!('Notification'in window)){alert('Este navegador não oferece notificações.');return}let p=await Notification.requestPermission();document.getElementById('reminderStatus').textContent=p==='granted'?'Notificações permitidas neste dispositivo.':'Permissão de notificação não concedida.'}
+function checkReminder(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),key=today()+'-'+hm;if(hm===data.reminder&&sessionStorage.getItem('reminded')!==key){new Notification('Projeto Evolução 2027',{body:'Hora de cuidar de você. Escolha um pequeno passo para hoje.'});sessionStorage.setItem('reminded',key)}}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-projeto-evolucao.json';a.click();URL.revokeObjectURL(a.href)}
+function clearAll(){if(confirm('Apagar todos os hábitos, metas e registros deste dispositivo?')){localStorage.removeItem(KEY);location.reload()}}
+document.getElementById('reminderTime').value=data.reminder;
+render();setInterval(checkReminder,20000);
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

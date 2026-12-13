@@ -1,0 +1,21 @@
+PROJETO EVOLUÇÃO 2027
+
+Conteúdo:
+- index.html: aplicativo
+- manifest.webmanifest: configuração para instalação como PWA
+- sw.js: cache básico para uso offline após primeiro acesso
+
+COMO USAR NO ANDROID
+1. Hospede estes arquivos em um endereço HTTPS (por exemplo, GitHub Pages ou outro serviço de hospedagem estática).
+2. Abra o endereço no Chrome do Android.
+3. Abra o menu ⋮ e escolha "Instalar app" ou "Adicionar à tela inicial".
+
+DADOS E PRIVACIDADE
+- Os dados ficam no armazenamento local do navegador/dispositivo.
+- Use "Baixar backup" para exportar uma cópia.
+- Limpar os dados do navegador pode apagar seus registros.
+
+LEMBRETES
+A versão inicial verifica o horário enquanto o app está aberto. O Android/navegador pode suspender a página em segundo plano. Notificações confiáveis mesmo com o app fechado exigem integração adicional com serviço de push.
+
+Este é um protótipo funcional inicial, não um aplicativo publicado na Play Store.

@@ -1,0 +1,9 @@
+{
+  "name": "Projeto Evolução 2027",
+  "short_name": "Evolução 2027",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b100d",
+  "theme_color": "#101713",
+  "description": "Painel pessoal de hábitos, metas e evolução."
+}
