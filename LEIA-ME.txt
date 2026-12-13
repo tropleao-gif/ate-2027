@@ -1,21 +1,21 @@
-PROJETO EVOLUÇÃO 2027
+PROJETO EVOLUÇÃO 2027 — VERSÃO COM GUIA DIÁRIO
 
-Conteúdo:
-- index.html: aplicativo
-- manifest.webmanifest: configuração para instalação como PWA
-- sw.js: cache básico para uso offline após primeiro acesso
+NOVIDADE
+Na aba Hábitos, abra cada tópico para ver tarefas diárias específicas, tempo estimado, orientações e caixas de conclusão. Você pode editar o nome do tópico e a lista de tarefas (uma por linha). Em cada tópico, registre quantos minutos demorou e escreva um bilhete/observação do dia. Os registros são salvos por data neste dispositivo. Ao concluir todas as tarefas de um tópico, o hábito correspondente é marcado automaticamente.
 
-COMO USAR NO ANDROID
-1. Hospede estes arquivos em um endereço HTTPS (por exemplo, GitHub Pages ou outro serviço de hospedagem estática).
-2. Abra o endereço no Chrome do Android.
-3. Abra o menu ⋮ e escolha "Instalar app" ou "Adicionar à tela inicial".
+COMO PUBLICAR/ATUALIZAR NO GITHUB PAGES
+1. Extraia este ZIP.
+2. No repositório do GitHub, envie/substitua os arquivos index.html, sw.js, manifest.webmanifest e LEIA-ME.txt na pasta principal. Se aparecer a opção, confirme substituir os arquivos existentes.
+3. Confirme em Commit changes.
+4. Aguarde o GitHub Pages atualizar e recarregue o endereço do aplicativo.
+
+INSTALAÇÃO NO ANDROID
+Abra o endereço HTTPS no Chrome, menu ⋮ e escolha Instalar aplicativo ou Adicionar à tela inicial.
 
 DADOS E PRIVACIDADE
-- Os dados ficam no armazenamento local do navegador/dispositivo.
-- Use "Baixar backup" para exportar uma cópia.
-- Limpar os dados do navegador pode apagar seus registros.
+Os registros ficam no armazenamento local do navegador/dispositivo. Use a opção de backup para exportar seus dados. Limpar os dados do navegador pode apagar registros.
 
 LEMBRETES
-A versão inicial verifica o horário enquanto o app está aberto. O Android/navegador pode suspender a página em segundo plano. Notificações confiáveis mesmo com o app fechado exigem integração adicional com serviço de push.
+A verificação de horário ocorre enquanto o app está aberto; o navegador pode limitar avisos em segundo plano.
 
-Este é um protótipo funcional inicial, não um aplicativo publicado na Play Store.
+Este é um aplicativo web instalável (PWA), não um APK publicado na Play Store.
