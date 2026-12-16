@@ -48,9 +48,9 @@ footer{text-align:center;color:#71877a;font-size:11px;padding:22px}
 <div class="card span8"><div class="row between"><h3>Progresso de hoje</h3><span class="badge" id="todayLabel"></span></div><div class="row between"><span class="muted">Hábitos concluídos</span><b id="todayFraction">0/6</b></div><div class="progress" style="margin:10px 0 16px"><i id="todayBar" style="width:0%"></i></div><div id="homeHabits"></div><button onclick="showTab('habits')" class="secondary" style="margin-top:12px">Ver todos os hábitos</button></div>
 <div class="card span4"><h3>Seu nível</h3><div class="big" id="levelName">Iniciante</div><p class="muted" id="levelHint">Cada hábito concluído soma pontos.</p><div class="progress"><i id="xpBar" style="width:0%"></i></div><p class="muted" id="xpText">0 / 100 XP</p><div id="achievements"></div></div>
 <div class="card span6"><h3>Consistência nos últimos 7 dias</h3><canvas id="chart" width="600" height="180"></canvas></div>
-<div class="card span6"><h3>Foco desta jornada</h3><div class="stack muted"><div>● Movimento e força gradual</div><div>● Postura e mobilidade sem dor</div><div>● Comunicação e leitura</div><div>● Autocuidado e organização</div></div></div>
+<div class="card span6"><h3>Foco desta jornada</h3><div class="stack muted"><div>● Corpo e Saúde: movimento e bem-estar</div><div>● Postura: duas sessões leves e pausas</div><div>● Comunicação: prática e gravação de áudio</div><div>● Leitura e Conhecimento: estudo e revisão</div><div>● Aparência e Autocuidado: manhã e noite</div><div>● Disciplina e Produtividade: prioridades e organização</div></div></div>
 </div></section>
-<section class="page" id="habits"><div class="card"><div class="row between"><h3>Checklist diário</h3><span class="badge" id="habitDate"></span></div><p class="muted">Abra cada tópico para ver as tarefas específicas de hoje. Marque cada pequena etapa conforme concluir.</p><div id="dailyTopics"></div><div class="row between" style="margin:18px 0 8px"><h3>Resumo dos tópicos</h3><span class="muted">Visão rápida</span></div><div id="habitList"></div><div class="row" style="margin-top:12px"><button class="secondary" onclick="resetToday()">Desmarcar hoje</button><button class="ghost" onclick="exportData()">Exportar meus dados</button></div></div></section>
+<section class="page" id="habits"><div class="card"><div class="row between"><h3>Checklist diário</h3><span class="badge" id="habitDate"></span></div><p class="muted">Abra cada tópico para ver as tarefas, o tempo sugerido e as orientações. Marque cada etapa conforme concluir. Os horários são flexíveis: faça pausas, mantenha refeições e lazer e adapte a rotina ao seu dia.</p><div id="dailyTopics"></div><div class="row between" style="margin:18px 0 8px"><h3>Resumo dos tópicos</h3><span class="muted">Visão rápida</span></div><div id="habitList"></div><div class="row" style="margin-top:12px"><button class="secondary" onclick="resetToday()">Desmarcar hoje</button><button class="ghost" onclick="exportData()">Exportar meus dados</button></div></div></section>
 <section class="page" id="calendar"><div class="card"><div class="row between"><button class="secondary" onclick="changeMonth(-1)">‹</button><h3 id="monthTitle"></h3><button class="secondary" onclick="changeMonth(1)">›</button></div><div class="daygrid" id="calendarGrid"></div><p class="muted">Dias em verde indicam que você concluiu pelo menos um hábito.</p></div></section>
 <section class="page" id="goals"><div class="grid"><div class="card span6"><h3>Metas da jornada</h3><div id="goalList"></div></div><div class="card span6"><h3>Adicionar uma meta</h3><div class="stack"><input id="goalInput" placeholder="Ex.: Ler meu primeiro livro"><button onclick="addGoal()">Adicionar meta</button></div><p class="muted">Prefira metas pequenas, específicas e possíveis de acompanhar.</p></div></div></section>
 <section class="page" id="journal"><div class="card"><h3>Diário pessoal de evolução</h3><p class="muted">Registre uma vitória, um aprendizado e um próximo passo.</p><div class="stack"><label>Como foi meu dia?<textarea id="journalText" placeholder="Hoje eu consegui..."></textarea></label><label>O que aprendi?</label><textarea id="journalLearn" placeholder="Uma coisa que percebi ou aprendi..."></textarea><label>Meu próximo passo</label><input id="journalNext" placeholder="Amanhã vou..."><button onclick="saveJournal()">Salvar registro</button></div><div id="journalEntries" style="margin-top:18px"></div></div></section>
@@ -59,14 +59,63 @@ footer{text-align:center;color:#71877a;font-size:11px;padding:22px}
 </main>
 <script>
 const KEY='projeto-evolucao-2027-v1';
-const habits=['Movimentar o corpo','Rotina de postura e mobilidade sem dor','Cuidados pessoais e aparência','Praticar comunicação por 10 minutos','Ler pelo menos 5 páginas','Cumprir uma tarefa prioritária'];
+const habits=[
+ 'Corpo e Saúde',
+ 'Postura',
+ 'Comunicação',
+ 'Leitura e Conhecimento',
+ 'Aparência e Autocuidado',
+ 'Disciplina e Produtividade'
+];
 const topicInfo=[
- {icon:'🚶',title:'Movimento e atividade física',time:'15 a 25 minutos',desc:'Escolha uma atividade agradável e adequada ao seu condicionamento. O objetivo é sair do sedentarismo aos poucos, sem exageros.',tasks:d=>['Faça 15 a 25 minutos de caminhada, dança, bicicleta ou outra atividade de que goste.','Comece em ritmo confortável e faça pausas quando precisar.','Ao terminar, beba água e observe como seu corpo se sente.']},
- {icon:'🧍',title:'Postura e mobilidade',time:'5 a 8 minutos',desc:'Movimentos leves e pausas ajudam no conforto. Não force as costas nem tente corrigir uma curvatura à força.',tasks:d=>['Faça 5 a 8 minutos de mobilidade suave, sem dor.','Durante o estudo, ajuste a tela para não precisar ficar olhando para baixo.','Levante-se e mude de posição algumas vezes ao longo do dia.']},
- {icon:'🧼',title:'Cuidados pessoais e aparência',time:'10 a 15 minutos',desc:'Cuidados simples de higiene, organização e apresentação pessoal, sem precisar comprar produtos.',tasks:d=>['Faça sua higiene: banho conforme necessário, escove os dentes e use desodorante.','Lave o rosto suavemente e use hidratante/protetor solar se fizer parte da sua rotina.','Escolha roupas limpas e organize cabelo e materiais para o dia seguinte.']},
- {icon:'🗣️',title:'Comunicação',time:'10 minutos',desc:'Treine para organizar ideias e falar com mais clareza. Não precisa falar perfeitamente.',tasks:d=>['Leia um pequeno trecho em voz alta por 2 minutos.','Escolha um assunto simples e explique sua opinião por 3 minutos.','Grave um áudio curto ou pratique com alguém; perceba um ponto positivo e um que pode melhorar.']},
- {icon:'📚',title:'Leitura',time:'5 a 10 minutos',desc:'Comece com uma meta pequena. Se cinco páginas forem demais em um dia, leia um pouco e retome amanhã.',tasks:d=>['Leia pelo menos 5 páginas ou por 5 a 10 minutos.','Anote uma ideia ou palavra interessante que encontrou.','Conte em voz alta, em uma frase, o que entendeu da leitura.']},
- {icon:'🎯',title:'Produtividade e disciplina',time:'25 a 30 minutos',desc:'Escolha poucas prioridades e comece pequeno. O objetivo é criar constância, não preencher o dia inteiro de tarefas.',tasks:d=>['Escreva a tarefa mais importante de hoje.','Afaste distrações e trabalhe nela por 25 minutos; depois faça uma pausa.','Deixe separado o que precisa para começar amanhã.']}
+ {icon:'💪',title:'Corpo e Saúde',time:'15 a 25 minutos',desc:'Movimento, condicionamento e bem-estar. Faça tudo em ritmo confortável, sem competir com outras pessoas ou treinar até a exaustão. Alterne atividades e respeite os dias leves.',tasks:d=>[
+  'Faça um aquecimento leve de 3 a 5 minutos: caminhe pelo espaço e movimente braços e pernas suavemente.',
+  'Escolha uma atividade agradável por 10 a 20 minutos: caminhada, dança, bicicleta ou exercícios leves em casa.',
+  'Se fizer exercícios em casa, escolha movimentos simples e confortáveis, como sentar e levantar de uma cadeira, flexão na parede ou ponte de glúteos. Faça poucas repetições e pare antes de se cansar demais.',
+  'Faça alguns movimentos leves para desacelerar e beba água ao longo do dia.',
+  'Cuide da alimentação com variedade e regularidade: inclua alimentos de diferentes grupos e respeite sua fome e saciedade.',
+  'Registre como se sentiu, sua atividade e o tempo aproximado.'
+ ]},
+ {icon:'🧍',title:'Postura',time:'10 a 12 minutos (duas sessões)',desc:'Rotina leve para consciência postural, mobilidade e conforto do pescoço e da parte superior das costas. Não force a cabeça para trás nem tente corrigir a postura à força. Pare se sentir dor, tontura ou formigamento.',tasks:d=>[
+  'MANHÃ — Faça retração suave do queixo: leve a cabeça delicadamente para trás, sem inclinar para baixo; 5 a 8 repetições confortáveis.',
+  'MANHÃ — Faça retração das escápulas: aproxime suavemente as omoplatas, sem elevar os ombros; 8 a 10 repetições.',
+  'MANHÃ — Faça movimentos suaves de mobilidade dos ombros e da parte superior das costas por 1 a 2 minutos.',
+  'DURANTE O DIA — Ajuste a tela para não precisar olhar constantemente para baixo e apoie os pés ao sentar.',
+  'DURANTE O DIA — Faça pausas para mudar de posição; evite ficar muito tempo na mesma postura.',
+  'NOITE — Faça mobilidade torácica suave e alongamento leve do peitoral, sem forçar; finalize com 5 retrações suaves do queixo.'
+ ]},
+ {icon:'🗣️',title:'Comunicação',time:'30 minutos',desc:'Treino prático para falar com clareza, organizar ideias, conversar com pessoas e ganhar confiança aos poucos. Não precisa falar perfeitamente.',tasks:d=>[
+  'LEITURA EM VOZ ALTA — Leia um texto curto por 5 minutos, respeitando pontuação, pausas e pronúncia.',
+  'FALA ESPONTÂNEA — Escolha um tema e fale por 2 minutos sem ler. Organize a fala em começo, meio e fim.',
+  'CONVERSAÇÃO — Pratique iniciar uma conversa, fazer uma pergunta aberta, ouvir com atenção e fazer uma pergunta relacionada.',
+  'ORATÓRIA — Explique um assunto como se estivesse apresentando para uma turma, por cerca de 5 minutos.',
+  'VOCABULÁRIO — Aprenda 3 palavras, descubra seus significados e crie uma frase com cada uma.',
+  'GRAVAÇÃO E REVISÃO — Grave um áudio curto, escute e identifique um ponto positivo e apenas um aspecto para melhorar.'
+ ]},
+ {icon:'📚',title:'Leitura e Conhecimento',time:'55 minutos',desc:'Aprenda por diferentes formatos: livros, textos, vídeos educativos, artigos, pesquisas, resumos e exercícios. Estude influência e comportamento com pensamento crítico, respeito e ética.',tasks:d=>[
+  'LEITURA — Leia um livro ou texto por 10 minutos e marque uma ideia importante.',
+  'TEMA PRINCIPAL — Estude por 10 minutos um assunto da semana: psicologia, finanças, filosofia, atualidades, empreendedorismo, ciência ou tecnologia.',
+  'PSICOLOGIA E RELAÇÕES — Dedique 5 minutos a comportamento, empatia, escuta, carisma e influência respeitosa. Observe limites e evite manipulação.',
+  'CONHECIMENTO COMPLEMENTAR — Assista a um trecho de vídeo educativo ou leia um artigo por 10 minutos.',
+  'MEMÓRIA E RACIOCÍNIO — Por 10 minutos, tente recordar o que aprendeu sem consultar o material ou resolva um pequeno desafio de lógica.',
+  'RESUMO — Use 10 minutos para escrever um resumo com suas palavras e uma pergunta que ainda ficou.'
+ ]},
+ {icon:'🧼',title:'Aparência e Autocuidado',time:'10 minutos (manhã e noite)',desc:'Cuidados simples de higiene, pele, cabelo, roupas e organização. O objetivo é saúde, conforto e cuidado pessoal — não alcançar um padrão de aparência.',tasks:d=>[
+  'MANHÃ — Escove os dentes e faça a higiene pessoal habitual.',
+  'MANHÃ — Lave o rosto suavemente; use hidratante e protetor solar se forem adequados à sua rotina.',
+  'MANHÃ — Arrume o cabelo e escolha roupas limpas e confortáveis para o dia.',
+  'NOITE — Faça a higiene bucal e lave o rosto suavemente.',
+  'NOITE — Separe a roupa e organize os objetos que vai precisar no dia seguinte.',
+  'TAREFA SEMANAL — Escolha um cuidado simples: unhas, cabelo, organizar roupas, conferir produtos de higiene ou arrumar seu espaço.'
+ ]},
+ {icon:'🎯',title:'Disciplina e Produtividade',time:'30 minutos',desc:'Organize o dia, escolha prioridades e comece as tarefas em etapas pequenas. Disciplina também inclui pausas, lazer e sono adequado.',tasks:d=>[
+  'PLANEJAMENTO — Dedique 5 minutos para olhar seus compromissos e planejar o dia.',
+  'PRIORIDADES — Escolha até 3 prioridades realistas; não tente fazer tudo de uma vez.',
+  'AÇÃO — Trabalhe por 10 a 15 minutos na primeira tarefa, com o celular e outras distrações afastados.',
+  'COMECE PEQUENO — Se estiver adiando algo, faça apenas os primeiros 5 minutos da tarefa.',
+  'ORGANIZAÇÃO — Dedique 5 minutos para arrumar seu espaço e separar o que vai precisar.',
+  'REVISÃO — No fim do dia, registre o que conseguiu fazer e escolha o primeiro passo de amanhã.'
+ ]}
 ];
 const defaultGoals=['Caminhar regularmente e aumentar o tempo aos poucos','Praticar comunicação diariamente','Criar o hábito de leitura','Manter uma rotina de autocuidado','Organizar minhas tarefas do dia seguinte'];
 let data=JSON.parse(localStorage.getItem(KEY)||'{}');data.days=data.days||{};data.goals=data.goals||defaultGoals.map(x=>({text:x,done:false}));data.journal=data.journal||[];data.taskChecks=data.taskChecks||{};data.topicEdits=data.topicEdits||{};data.topicLogs=data.topicLogs||{};data.reminder=data.reminder||'06:00';
@@ -82,7 +131,7 @@ function editTopic(i){let t=topicInfo[i],e=data.topicEdits[i]||{},tasks=getTopic
 function saveTopicEdit(i){let title=document.getElementById('editTitle'+i).value.trim()||topicInfo[i].title;let tasks=document.getElementById('editTasks'+i).value.split('\n').map(x=>x.trim()).filter(Boolean);if(!tasks.length){alert('Adicione pelo menos uma tarefa.');return}data.topicEdits[i]={title,tasks};data.taskChecks[today()]?.[i]&&(data.taskChecks[today()][i]=[]);save()}
 function saveTopicLog(i){let k=today();data.topicLogs[k]=data.topicLogs[k]||{};data.topicLogs[k][i]={minutes:document.getElementById('minutes'+i).value,note:document.getElementById('note'+i).value};save();document.getElementById('saved'+i).textContent='Bilhete salvo para '+k.split('-').reverse().join('/')+'.'}
 function renderTopics(){let checks=data.taskChecks[today()]||{},logs=(data.topicLogs[today()]||{});document.getElementById('dailyTopics').innerHTML=topicInfo.map((t,i)=>{let tasks=getTopicTasks(i),done=checks[i]||[],all=done.length===tasks.length,e=data.topicEdits[i]||{},log=logs[i]||{},title=e.title||t.title;return `<details class="topic" ${i===0?'open':''}><summary><span>${t.icon}</span><span style="flex:1">${escapeHtml(title)}<div class="topicmeta">${t.time}</div></span><span class="topicprogress">${done.length}/${tasks.length}</span></summary><div class="topicbody"><p class="muted">${t.desc}</p>${tasks.map((task,j)=>`<label class="taskline ${done.includes(j)?'done':''}"><input type="checkbox" ${done.includes(j)?'checked':''} onchange="toggleTask(${i},${j},this.checked)"><span>${escapeHtml(task)}</span></label>`).join('')}<div class="progress" style="margin-top:10px"><i style="width:${done.length/tasks.length*100}%"></i></div>${all?'<p class="topicmeta">Tópico concluído por hoje. Muito bem!</p>':''}<div class="card" style="margin-top:14px;padding:12px"><b>Meu registro de hoje</b><div class="stack" style="margin-top:9px"><label>Quantos minutos demorei?<input id="minutes${i}" type="number" min="0" max="1440" placeholder="Ex.: 20" value="${escapeHtml(String(log.minutes||''))}"></label><label>Meu bilhete / observações<textarea id="note${i}" placeholder="Ex.: Hoje caminhei 20 minutos, gostei do percurso e me senti bem.">${escapeHtml(log.note||'')}</textarea></label><button class="secondary" onclick="saveTopicLog(${i})">Salvar meu bilhete</button><small class="topicmeta" id="saved${i}"></small></div></div><div class="card" style="margin-top:10px;padding:12px"><div class="row between"><b>Personalizar este tópico</b><button class="ghost" onclick="editTopic(${i})">Editar</button></div><div id="editor${i}" hidden class="stack" style="margin-top:10px"><label>Nome do tópico<input id="editTitle${i}" value="${escapeHtml(title)}"></label><label>O que preciso fazer? <span class="muted">(uma tarefa por linha)</span><textarea id="editTasks${i}">${escapeHtml(tasks.join('\n'))}</textarea></label><button onclick="saveTopicEdit(${i})">Salvar alterações</button></div></div></div></details>`}).join('')}
-function resetToday(){data.days[today()]=[];save()}
+function resetToday(){data.days[today()]=[];delete data.taskChecks[today()];save()}
 function renderHabits(target){let a=dayData(today());document.getElementById(target).innerHTML=habits.map(h=>`<div class="habit ${a.includes(h)?'done':''}"><input type="checkbox" ${a.includes(h)?'checked':''} onchange="toggleHabit(${JSON.stringify(h)})"><label>${h}</label></div>`).join('')}
 function renderGoals(){document.getElementById('goalList').innerHTML=data.goals.map((g,i)=>`<div class="habit ${g.done?'done':''}"><input type="checkbox" ${g.done?'checked':''} onchange="data.goals[${i}].done=!data.goals[${i}].done;save()"><label>${escapeHtml(g.text)}</label><button class="ghost" onclick="data.goals.splice(${i},1);save()">×</button></div>`).join('')}
 function addGoal(){let v=document.getElementById('goalInput').value.trim();if(!v)return;data.goals.push({text:v,done:false});document.getElementById('goalInput').value='';save()}

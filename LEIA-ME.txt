@@ -1,13 +1,33 @@
-PROJETO EVOLUÇÃO 2027 — VERSÃO COM GUIA DIÁRIO
+PROJETO EVOLUÇÃO 2027 — GUIA DIÁRIO COMPLETO
 
-NOVIDADE
-Na aba Hábitos, abra cada tópico para ver tarefas diárias específicas, tempo estimado, orientações e caixas de conclusão. Você pode editar o nome do tópico e a lista de tarefas (uma por linha). Em cada tópico, registre quantos minutos demorou e escreva um bilhete/observação do dia. Os registros são salvos por data neste dispositivo. Ao concluir todas as tarefas de um tópico, o hábito correspondente é marcado automaticamente.
+O aplicativo contém seis tópicos:
+1. Corpo e Saúde
+2. Postura
+3. Comunicação
+4. Leitura e Conhecimento
+5. Aparência e Autocuidado
+6. Disciplina e Produtividade
+
+COMO USAR
+- Na aba Hábitos, abra cada tópico para ver as tarefas diárias e o tempo sugerido.
+- Marque as tarefas conforme concluir.
+- Registre quantos minutos levou e escreva um bilhete ou observação.
+- Edite o nome do tópico e as tarefas quando quiser.
+- A conclusão de todas as tarefas marca o tópico como concluído no dia.
+- Use Visão geral, Calendário, Metas e Diário para acompanhar seu progresso.
+- Exporte um backup regularmente na área de Hábitos ou Lembretes.
+
+ROTINA E BEM-ESTAR
+Os tempos são referências, não cobranças. Adapte a rotina, faça pausas e reserve tempo para refeições, sono, família e lazer.
+Nos exercícios, use movimentos confortáveis e leves. Não force a postura nem continue se sentir dor, tontura ou formigamento. Se houver desconforto persistente, converse com um responsável e um profissional de saúde.
+Na alimentação, priorize variedade e regularidade; não use dietas restritivas nem metas de peso.
+Nos estudos sobre psicologia e influência, priorize empatia, respeito, pensamento crítico e limites pessoais.
 
 COMO PUBLICAR/ATUALIZAR NO GITHUB PAGES
-1. Extraia este ZIP.
-2. No repositório do GitHub, envie/substitua os arquivos index.html, sw.js, manifest.webmanifest e LEIA-ME.txt na pasta principal. Se aparecer a opção, confirme substituir os arquivos existentes.
-3. Confirme em Commit changes.
-4. Aguarde o GitHub Pages atualizar e recarregue o endereço do aplicativo.
+1. Envie/substitua index.html, sw.js, manifest.webmanifest e LEIA-ME.txt na pasta principal do repositório.
+2. Confirme em Commit changes.
+3. Aguarde o GitHub Pages atualizar e recarregue o endereço do aplicativo.
+4. Se o aplicativo instalado continuar mostrando a versão antiga, feche e abra novamente. O cache foi atualizado para uma nova versão.
 
 INSTALAÇÃO NO ANDROID
 Abra o endereço HTTPS no Chrome, menu ⋮ e escolha Instalar aplicativo ou Adicionar à tela inicial.
@@ -16,6 +36,6 @@ DADOS E PRIVACIDADE
 Os registros ficam no armazenamento local do navegador/dispositivo. Use a opção de backup para exportar seus dados. Limpar os dados do navegador pode apagar registros.
 
 LEMBRETES
-A verificação de horário ocorre enquanto o app está aberto; o navegador pode limitar avisos em segundo plano.
+A verificação do horário ocorre enquanto o app está aberto; o navegador pode limitar avisos em segundo plano.
 
 Este é um aplicativo web instalável (PWA), não um APK publicado na Play Store.
